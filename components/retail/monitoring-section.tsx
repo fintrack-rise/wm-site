@@ -1,5 +1,6 @@
 "use client";
 
+import { StorePair } from "@/components/common/app-choices";
 import { MockWindow } from "@/components/retail/mock-window";
 import { useInView } from "@/hooks/use-in-view";
 
@@ -23,6 +24,10 @@ export function MonitoringSection() {
             <p>Markets change. Companies change. Your thesis can change.</p>
             <p>Within Market keeps watching the signals connected to your strategy and portfolio.</p>
             <p className="text-foreground">You don&apos;t need to keep checking. You hear about it when it actually matters — and why.</p>
+            <div className="space-y-3 pt-2">
+              <p className="text-base text-foreground">Get alerts on your phone when your thesis changes.</p>
+              <StorePair section="monitor" />
+            </div>
           </div>
           <div className="space-y-6">
             <MockWindow title="relevance-filter">

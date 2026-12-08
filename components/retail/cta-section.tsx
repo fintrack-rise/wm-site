@@ -1,17 +1,12 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import { ArrowRight } from "lucide-react";
 import { AnimatedTetrahedron } from "@/components/common/animated-tetrahedron";
 import { ContactUs } from "@/components/common/contact-us";
-import { Button } from "@/components/ui/button";
+import { PhilosophyCta } from "@/components/common/philosophy-cta";
 import { useInView } from "@/hooks/use-in-view";
-import { TRENDS_APP_URL } from "@/lib/trends-app";
-import { wmTrackCta } from "@/lib/wm-analytics";
 import { useState } from "react";
 
 export function CtaSection() {
-  const pathname = usePathname();
   const { ref, isVisible } = useInView<HTMLDivElement>(0.2);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
@@ -51,25 +46,12 @@ export function CtaSection() {
                   Tell Within Market how you invest. It turns that thinking into a strategy, researches and validates it, and comes back when you actually need to decide.
                 </p>
 
-                <div className="flex flex-col items-start gap-4 sm:flex-row">
-                  <Button
-                    size="lg"
-                    className="group h-14 rounded-full bg-foreground px-8 text-base text-background hover:bg-foreground/90"
-                    onClick={() => {
-                      wmTrackCta({
-                        cta_label: "start_with_philosophy",
-                        section: "cta_banner",
-                        pathname,
-                        destination: TRENDS_APP_URL,
-                      });
-                      window.open(TRENDS_APP_URL, "_blank", "noopener,noreferrer");
-                    }}
-                  >
-                    Start with your investment philosophy
-                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </Button>
-                  <ContactUs buttonClassName="h-14 rounded-full border border-foreground/20 px-8 text-base transition hover:bg-foreground/5" />
-                </div>
+                <PhilosophyCta
+                  section="cta_banner"
+                  secondary={
+                    <ContactUs buttonClassName="h-14 rounded-full border border-foreground/20 px-8 text-base transition hover:bg-foreground/5" />
+                  }
+                />
               </div>
 
               <div className="-mr-16 hidden h-[500px] w-[500px] items-center justify-center lg:flex">

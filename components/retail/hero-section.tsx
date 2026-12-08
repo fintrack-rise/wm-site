@@ -2,12 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ArrowRight } from "lucide-react";
 import { AnimatedSphere } from "@/components/common/animated-sphere";
+import { PhilosophyCta } from "@/components/common/philosophy-cta";
 import { MockWindow } from "@/components/retail/mock-window";
 import { PhilosophyMock } from "@/components/retail/philosophy-mock";
 import { Button } from "@/components/ui/button";
-import { TRENDS_APP_URL } from "@/lib/trends-app";
 import { wmTrackCta } from "@/lib/wm-analytics";
 
 export function HeroSection() {
@@ -17,16 +16,6 @@ export function HeroSection() {
   useEffect(() => {
     setIsVisible(true);
   }, []);
-
-  const openTrendsApp = (ctaLabel: string) => {
-    wmTrackCta({
-      cta_label: ctaLabel,
-      section: "hero",
-      pathname,
-      destination: TRENDS_APP_URL,
-    });
-    window.open(TRENDS_APP_URL, "_blank", "noopener,noreferrer");
-  };
 
   return (
     <section className="relative overflow-hidden">
@@ -73,32 +62,27 @@ export function HeroSection() {
             Within Market understands how you invest, helps turn your philosophy into a strategy, does the research for you, and keeps watching what matters — so you don&apos;t have to.
           </p>
 
-          <div
-            className={`flex flex-col items-start gap-4 sm:flex-row transition-all delay-300 duration-700 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
-          >
-            <Button
-              size="lg"
-              className="group h-14 rounded-full bg-foreground px-8 text-base text-background hover:bg-foreground/90"
-              onClick={() => openTrendsApp("start_with_philosophy")}
-            >
-              Start with your investment philosophy
-              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="h-14 rounded-full border-foreground/20 px-8 text-base hover:bg-foreground/5"
-              onClick={() => {
-                wmTrackCta({
-                  cta_label: "see_how_it_works",
-                  section: "hero",
-                  pathname,
-                });
-                document.getElementById("how-it-works")?.scrollIntoView({ behavior: "smooth" });
-              }}
-            >
-              See how it works
-            </Button>
+          <div className={`transition-all delay-300 duration-700 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}>
+            <PhilosophyCta
+              section="hero"
+              secondary={
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="h-14 rounded-full border-foreground/20 px-8 text-base hover:bg-foreground/5"
+                  onClick={() => {
+                    wmTrackCta({
+                      cta_label: "see_how_it_works",
+                      section: "hero",
+                      pathname,
+                    });
+                    document.getElementById("how-it-works")?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                >
+                  See how it works
+                </Button>
+              }
+            />
           </div>
         </div>
       </div>

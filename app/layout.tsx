@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { MetaPixel } from "@/components/meta-pixel"
+import { IOS_APP_ID } from "@/lib/store-links"
 import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME, SITE_URL } from "@/lib/site"
 import "./globals.css"
 
@@ -50,6 +51,9 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+  },
+  other: {
+    "apple-itunes-app": `app-id=${IOS_APP_ID}`,
   },
 }
 

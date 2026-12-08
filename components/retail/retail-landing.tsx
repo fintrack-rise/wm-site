@@ -29,7 +29,7 @@ export function RetailLanding() {
       <IntegrationsSection />
       <FutureCapabilitiesSection />
       <CtaSection />
-      <FooterSection />
+      <FooterSection showApps />
     </main>
   );
 }

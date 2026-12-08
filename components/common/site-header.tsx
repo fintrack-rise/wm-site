@@ -6,6 +6,9 @@ import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { LOGO_WIDE_HEIGHT, LOGO_WIDE_SRC, LOGO_WIDE_WIDTH } from "@/lib/brand";
 import { ContactUs } from "@/components/common/contact-us";
+import { GetAppDialog } from "@/components/common/get-app-dialog";
+import { useStoreDevice } from "@/hooks/use-store-device";
+import { storeUrl } from "@/lib/store-links";
 import { TRENDS_APP_URL } from "@/lib/trends-app";
 import { wmTrack, wmTrackCta } from "@/lib/wm-analytics";
 
@@ -16,18 +19,40 @@ const navLinks = [
 
 type SiteHeaderProps = {
   logoVariant: "retail_nav" | "business_nav";
+  showGetApp?: boolean;
 };
 
-export function SiteHeader({ logoVariant }: SiteHeaderProps) {
+export function SiteHeader({ logoVariant, showGetApp = false }: SiteHeaderProps) {
   const pathname = usePathname();
+  const device = useStoreDevice();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [chooserOpen, setChooserOpen] = useState(false);
+
+  const closeMobileMenu = () => setIsMobileMenuOpen(false);
+
+  const openGetApp = (section: string) => {
+    if (device === "desktop") {
+      wmTrackCta({ cta_label: "get_the_app", section, pathname, platform: "chooser" });
+      setChooserOpen(true);
+      closeMobileMenu();
+      return;
+    }
+    const destination = storeUrl(device);
+    wmTrackCta({
+      cta_label: "get_the_app",
+      section,
+      pathname,
+      destination,
+      platform: device,
+    });
+    closeMobileMenu();
+    window.location.assign(destination);
+  };
 
   const trackNav = (label: string, href: string, placement: "header_desktop" | "header_mobile") => {
     wmTrack("wm_site_nav_click", { label, href, placement, pathname });
   };
-
-  const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -98,6 +123,15 @@ export function SiteHeader({ logoVariant }: SiteHeaderProps) {
             </div>
 
             <div className="flex items-center gap-4">
+              {showGetApp ? (
+                <button
+                  type="button"
+                  onClick={() => openGetApp("header_desktop")}
+                  className="rounded-full bg-foreground px-4 py-2 text-sm text-background transition-colors hover:bg-foreground/90"
+                >
+                  Get the app
+                </button>
+              ) : null}
               <a
                 href={TRENDS_APP_URL}
                 target="_blank"
@@ -174,6 +208,15 @@ export function SiteHeader({ logoVariant }: SiteHeaderProps) {
             ))}
           </div>
           <div className="flex flex-col gap-3">
+            {showGetApp ? (
+              <button
+                type="button"
+                onClick={() => openGetApp("mobile_menu")}
+                className="flex h-14 items-center justify-center rounded-full bg-foreground text-base text-background"
+              >
+                Get the app
+              </button>
+            ) : null}
             <a
               href={TRENDS_APP_URL}
               target="_blank"
@@ -195,6 +238,9 @@ export function SiteHeader({ logoVariant }: SiteHeaderProps) {
           </div>
         </nav>
       </div>
+      ) : null}
+      {showGetApp ? (
+        <GetAppDialog open={chooserOpen} onOpenChange={setChooserOpen} section="header" />
       ) : null}
     </>
   );

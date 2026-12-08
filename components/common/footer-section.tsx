@@ -5,14 +5,21 @@ import { usePathname } from "next/navigation";
 import { LOGO_SQUARE_SIZE, LOGO_SQUARE_SRC } from "@/lib/brand";
 import { AnimatedWave } from "./animated-wave";
 import { ContactUs } from "./contact-us";
-import { wmTrack } from "@/lib/wm-analytics";
+import { WEB_APP_BLURB, storeUrl, type StorePlatform } from "@/lib/store-links";
+import { wmTrack, wmTrackCta } from "@/lib/wm-analytics";
 
 const productLinks = [
   { name: "Product", href: "/#product" },
   { name: "How it works", href: "/#how-it-works" },
 ];
 
-export function FooterSection() {
+const appLinks: { name: string; platform: StorePlatform }[] = [
+  { name: "iOS", platform: "ios" },
+  { name: "Android", platform: "android" },
+  { name: "Web app", platform: "web" },
+];
+
+export function FooterSection({ showApps = false }: { showApps?: boolean }) {
   const pathname = usePathname();
 
   return (
@@ -67,6 +74,36 @@ export function FooterSection() {
                 ))}
               </ul>
             </div>
+
+            {showApps ? (
+              <div>
+                <h3 className="mb-6 text-sm font-medium">Get the app</h3>
+                <ul className="space-y-4">
+                  {appLinks.map((link) => (
+                    <li key={link.platform}>
+                      <a
+                        href={storeUrl(link.platform)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={link.platform === "web" ? WEB_APP_BLURB : undefined}
+                        onClick={() =>
+                          wmTrackCta({
+                            cta_label: link.platform === "web" ? "continue_on_web" : `get_app_${link.platform}`,
+                            section: "footer",
+                            pathname,
+                            destination: storeUrl(link.platform),
+                            platform: link.platform,
+                          })
+                        }
+                        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      >
+                        {link.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
 
             <div>
               <h3 className="mb-6 text-sm font-medium">Company</h3>
