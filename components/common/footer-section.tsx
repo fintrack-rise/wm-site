@@ -6,11 +6,13 @@ import { LOGO_SQUARE_SIZE, LOGO_SQUARE_SRC } from "@/lib/brand";
 import { AnimatedWave } from "./animated-wave";
 import { ContactUs } from "./contact-us";
 import { WEB_APP_BLURB, storeUrl, type StorePlatform } from "@/lib/store-links";
+import { TRENDS_APP_URL } from "@/lib/trends-app";
 import { wmTrack, wmTrackCta } from "@/lib/wm-analytics";
 
-const productLinks = [
+const productLinks: { name: string; href: string; external?: boolean }[] = [
   { name: "Product", href: "/#product" },
   { name: "How it works", href: "/#how-it-works" },
+  { name: "Trends", href: TRENDS_APP_URL, external: true },
 ];
 
 const appLinks: { name: string; platform: StorePlatform }[] = [
@@ -58,6 +60,9 @@ export function FooterSection({ showApps = false }: { showApps?: boolean }) {
                   <li key={link.name}>
                     <a
                       href={link.href}
+                      {...(link.external
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
                       onClick={() =>
                         wmTrack("wm_site_footer_link_click", {
                           pathname,
